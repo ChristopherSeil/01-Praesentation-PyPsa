@@ -1,0 +1,35 @@
+/* Dezenteres Schriftbild für die gesamte Präsentation */
+
+:root {
+  /* Grundschrift etwas kleiner (Theme-Standard: 40px) */
+  --r-main-font-size: 34px;
+
+  /* Reines Schwarz durch ein dunkles Grau ersetzen */
+  --r-main-color: #2b2b2b;
+  --r-heading-color: #2b2b2b;
+
+  /* Überschriften leichter: News Cycle hat nur 400 und 700 */
+  --r-heading-font-weight: 400;
+
+  /* Titel eine Spur kleiner (Theme-Standard: 2.5em) */
+  --r-heading1-size: 2.2em;
+}
+
+/* Logo oben rechts statt unten rechts.
+   Quartos footer.css definiert .reveal .slide-logo und wird NACH dieser Datei
+   geladen, daher mehr Spezifität über html body. */
+html body .reveal .slide-logo {
+  top: 8px;
+  right: 12px;
+  bottom: auto;
+  max-height: 60px;
+}
+
+/* Foliennummer bleibt unten rechts.
+   Quartos footer.css schiebt sie bei aktivem Logo ueber
+   .reveal.has-logo .slide-number nach oben - das hier zurueckdrehen. */
+html body .reveal.has-logo .slide-number {
+  top: auto;
+  bottom: 10px;
+  right: 12px;
+}

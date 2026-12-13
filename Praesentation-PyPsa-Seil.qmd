@@ -1,0 +1,476 @@
+---
+title: "Softwarevorstellung PyPSA"
+title-slide-attributes:
+  data-background-image: bilder/base_empty.png
+  data-background-size: contain
+  data-background-opacity: "0.3"
+author: "Christopher Seil"
+format:
+  revealjs:
+    embed-resources: true
+    slide-number: "c/t"
+    footer: "Christopher Seil | Softwarevorstellung PyPSA | Gebäude- und Quartierssimulation WiSe 26/27"
+    logo: bilder/hsbo_logo_RGB_Complete_Wide.png
+    theme: simple
+    css: ["dezent.css"]
+---
+
+## Installationsanleitung
+
+- Code in Terminal (Mac) oder Anaconda Prompt (Windows) kopieren und ausführen:
+```python
+conda create -n pypsa python=3.12
+conda activate pypsa
+conda install -c conda-forge pypsa
+```
+- JupyterLab und ipykernel installieren, um Jupyter Notebooks zu nutzen
+
+```python
+conda install -c conda-forge jupyterlab ipykernel
+```
+
+## Installationsanleitung
+
+- Ordner für Projekt anlegen
+
+- Ordner aufrufen (Anführungszeichen bei Pfad mit Leerzeichen)
+```python
+cd "/Pfad/zu/deinem/Projektordner"
+```
+- Jupyter Notebook im Browser starten
+```python
+jupyter lab
+```
+
+- Zum beenden Ctrl + c im Terminal/ Anaconda Prompt drücken und mit y bestätigen
+
+::: {.notes}
+- "cd /d" für Windows mit unterschiedlichem Laufwerk 
+:::
+
+# Allgemeines über PyPSA 
+
+## Geschichte 
+
+:::: {.columns}
+::: {.column width="60%"}
+- Python for Power System Analysis
+- Open-Source-Software zur Simulation von Stromerzeugung/ - verteilung
+- Entwickelt unter Prof. Dr. Tom Brown (inzw. TU Berlin)
+- Internationale Ableger (z.B. pypsa-eur, pypsa-usa)
+:::
+
+::: {.column width="40%"}
+![](bilder/Pypsa_logo.png){width=80%}<br>
+<span style="font-size: 0.5em;">(Quelle: pypsa.org)</span>
+![](bilder/Tom_Brown.png){width=80%}<br>
+<span style="font-size: 0.5em;">(Quelle: www.tu.berlin.de)</span>
+:::
+::::
+
+
+## Was kann PyPSA?
+
+:::: {.columns}
+::: {.column width="50%"}
+***Betrieb & Netze***
+
+- Stromflüsse in AC- und DC-Netzen 
+- Einsatz von Kraftwerken und Speichern optimieren
+- Systemkopplung von Strom/Wärme/Wasserstoff
+:::
+
+::: {.column width="48%"}
+***Planung***
+
+- CAPEX und OPEX von Versorgungsnetzen optimieren 
+- Szenarien und Versorgungssicherheit untersuchen
+:::
+::::
+::: {.fragment}
+**Kurz gesagt:** PyPSA verbindet Netzmodellierung mit der Optimierung des Betriebs und des Ausbaus von Energiesystemen.
+:::
+
+
+
+
+# Anwendungsbeispiel PyPSA
+
+## Beispielerläuterung
+
+:::: {.columns}
+::: {.column width="40%"}
+![](bilder/Skizze_Beispiel.jpeg){width=100%}<br>
+:::
+::: {.column width="60%"}
+- Vereinfachtes Netz aus drei Knoten (Nord, Süd, West)
+- Verbunden durch drei Leitungen (line 1-3)
+- An Knoten werden Lasten und Stromerzeuger definiert 
+- An Leitungen werden Kapazität und Widerstand definiert
+- Keine zeitliche Änderung
+:::
+::::
+
+## Ansatz für Untersuchung
+
+***Variante 1:***
+
+- Stromerzeugung durch Wind, Gas und Kohle
+- Ausreichend Netzkapazitäten
+
+
+***Variante 2:***
+
+- Reduzierte Netzkapazität
+
+
+***Variante 3:***
+
+- Zusätzliche Stromerzeugungskapazitäten durch Solar im Süden
+
+
+## Variante 1: Angaben Knoten
+
+<br>
+
+| Zone| Load (MW) | Generator  | Capacity (MW)  | Marginal Cost (€/MWh)  |
+|---  |--- |---|---|---|
+| Nord| 50 | Wind| 300  | 0  |
+| Süd | 250| Gas | 300| 100  |
+| West| 100| Kohle | 250  | 60 |
+| Summe | 400|   |  850 |   |
+
+## Variante 1: Übertragungsleitungen
+
+<br>
+
+Höchstspannungsnetz mit ***220 kV***
+
+| Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
+|---  |--- |---|---|---|
+| 1| Nord | West| 500  | 0.2  |
+| 2 | Nord| Süd | 500 | 0.2 |
+| 3| West| Süd | 500 | 0.2 |
+
+
+
+
+## Variante 1: Implementierung
+
+Bibliotheken importieren
+```python
+import pypsa
+
+# Vereinfachte elektrische Leitungsparameter für L = 100 km
+U_nom = 220  # kV
+X = 30       # Ohm
+R = 6        # Ohm
+```
+<br> 
+
+Leeres Netz erzeugen und Knoten definieren
+```python
+n1 = pypsa.Network()
+
+# 1. Knoten definieren
+n1.add("Bus", ["Nord", "West", "Sued"], v_nom=U_nom)
+```
+
+## Variante 1: Implementierung
+
+Verbraucher und Generatoren 
+```python
+# 2. Verbraucher
+n1.add(
+    "Load",
+    ["load_Nord", "load_Sued", "load_West"],
+    bus=["Nord", "Sued", "West"],
+    p_set=[50, 250, 100],
+)
+
+# 3. Generatoren
+n1.add(
+    "Generator",
+    ["Wind", "Gas", "Kohle"],
+    bus=["Nord", "Sued", "West"],
+    p_nom=[300, 300, 250],
+    marginal_cost=[0, 100, 60],
+)
+```
+
+## Variante 1: Implementierung
+
+Übertragungsleitungen definieren
+```python
+# 4. Übertragungsleitungen
+n1.add(
+    "Line",
+    ["line_1", "line_2", "line_3"],
+    bus0=["Nord", "Nord", "West"],
+    bus1=["West", "Sued", "Sued"],
+    s_nom=[500, 500, 500],
+    x=X,
+    r=R,
+)
+```
+<br>
+
+Lineare Optimierung durchführen
+```python
+# 5. Optimierung
+n1.optimize()
+```
+
+## Variante 1: Ergebnisse
+
+Ergebnisse
+```python
+# 6. Ergebnisse
+print(n1.generators_t.p)
+print(n1.lines_t.p0)
+print(n1.buses_t.marginal_price)
+```
+
+Ausgabe
+```
+name       Wind  Gas  Kohle
+snapshot                   
+now       300.0 -0.0  100.0
+
+name         line_1      line_2     line_3
+snapshot                                  
+now       83.333333  166.666667  83.333333
+
+name      Nord  Sued  West
+snapshot                  
+now       60.0  60.0  60.0
+```
+
+## Variante 1: Ergebnisse
+
+![](bilder/Barchart_V1.png){width=100%}
+
+load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
+
+## Variante 1: Ergebnisse
+
+![](bilder/Diagramm_V1.png){width=100%}
+
+
+
+## Variante 2: Angaben Knoten
+
+<br>
+
+| Zone| Load (MW) | Generator  | Capacity (MW)  | Marginal Cost (€/MWh)  |
+|---  |--- |---|---|---|
+| Nord| 50 | Wind| 300  | 0  |
+| Süd | 250| Gas | 300| 100  |
+| West| 100| Kohle | 250  | 60 |
+| Summe | 400|   |  850 |   |
+
+## Variante 2: Übertragungsleitungen
+
+<br>
+
+Höchstspannungsnetz mit ***220 kV***
+
+| Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
+|---  |--- |---|---|---|
+| 1| Nord | West| <span style="color: red;">150</span>  | 0.2  |
+| 2 | Nord| Süd | <span style="color: red;">100</span> | 0.2 |
+| 3| West| Süd | <span style="color: red;">150</span> | 0.2 |
+
+## Variante 2: Implementierung
+
+Netz kopieren 
+```python
+n1.model.solver_model = None
+n2 = n1.copy()
+```
+
+Netzkapazität reduzieren und Optimierung durchführen
+```python
+n2.add(
+    "Line",
+    ["line_1", "line_2", "line_3"],
+    bus0=["Nord", "Nord", "West"],
+    bus1=["West", "Sued", "Sued"],
+    s_nom=[150, 100, 150],
+    x=X,
+    r=R,
+    overwrite=True
+)
+
+n2.optimize()
+
+```
+
+## Variante 2: Ergebnisse
+
+Ergebnisse
+```python
+# 6. Ergebnisse
+print(n2.generators_t.p)
+print(n2.lines_t.p0)
+print(n2.buses_t.marginal_price)
+```
+
+Ausgabe
+```
+name       Wind    Gas  Kohle
+snapshot                     
+now       250.0  150.0   -0.0
+
+name      line_1  line_2  line_3
+snapshot                        
+now        100.0   100.0    -0.0
+
+name      Nord   Sued  West
+snapshot                   
+now       -0.0  100.0  50.0
+```
+
+## Variante 2: Ergebnisse
+
+![](bilder/Barchart_V2.png){width=100%}
+
+load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
+
+## Variante 2: Ergebnisse
+
+![](bilder/Diagramm_V2.png){width=100%}
+
+## Variante 3: Angaben Knoten
+
+<br>
+
+| Zone| Load (MW) | Generator  | Capacity (MW)  | Marginal Cost (€/MWh)  |
+|---  |--- |---|---|---|
+| Nord| 50 | Wind| 300  | 0  |
+| Süd | 250| Gas | 300| 100  |
+| <span style="color: red;">Süd</span> |  | <span style="color: red;">Solar</span> | <span style="color: red;">150</span> | <span style="color: red;">0</span>  |
+| West| 100| Kohle | 250  | 60 |
+| Summe | 400|   |  1000 |   |
+
+## Variante 3: Übertragungsleitungen
+
+<br>
+
+Höchstspannungsnetz mit ***220 kV***
+
+| Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
+|---  |--- |---|---|---|
+| 1| Nord | West| 150  | 0.2  |
+| 2 | Nord| Süd | 100 | 0.2 |
+| 3| West| Süd | 150 | 0.2 |
+
+
+## Variante 3: Implementierung
+
+Netz kopieren 
+```python
+n2.model.solver_model = None
+n3 = n2.copy()
+```
+<br>
+
+Generator für Solarenergie hinzufügen und Optimierung durchführen
+```python
+n3.add(
+    "Generator",
+    "Solar",
+    bus="Sued",
+    p_nom=150,
+    marginal_cost=0,
+)
+
+n3.optimize()
+```
+
+## Variante 3: Ergebnisse
+
+Ergebnisse
+```python
+# 6. Ergebnisse
+print(n3.generators_t.p)
+print(n3.lines_t.p0)
+print(n3.buses_t.marginal_price)
+```
+
+Ausgabe
+```
+name       Wind  Gas  Kohle  Solar
+snapshot                          
+now       250.0 -0.0   -0.0  150.0
+
+name      line_1  line_2  line_3
+snapshot                        
+now        100.0   100.0    -0.0
+
+name      Nord  Sued  West
+snapshot                  
+now       -0.0  -0.0  -0.0
+```
+
+## Variante 3: Ergebnisse
+
+![](bilder/Barchart_V3.png){width=100%}
+
+load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
+
+## Variante 3: Ergebnisse
+
+![](bilder/Diagramm_V3.png){width=100%}
+
+## Fazit zu dem Berechnungsbeispiel
+
+-> Aufgrund von Netzengpässen kann es zu einer Erhöhung der Strompreise kommen, obwohl genügend günstige Stromerzeugungskapazitäten vorhanden sind
+
+-> Eine reine Betrachtung der Stromerzeugungskapazitäten ist daher nicht ausreichend
+
+-> Eine Erhöhung der Netzkapazität kann die Strompreise senken und die Nutzung von erneuerbaren Energien erhöhen
+
+## Ausblick Variante 4
+
+- Simulation über mehrere Zeitschritte 
+- Zeitlich variierende Lasten und Erzeugungskapazitäten
+
+![](bilder/Verlauf_V4.png){width=100%}
+
+---
+
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+<img src="bilder/base.png" style="max-height: 580px; max-width: 100%; width: auto; display: block;">
+<div style="font-size: 0.5em; line-height: 1.3; margin-top: 6px;">
+(Quelle: github.com/PyPSA/pypsa-eur)
+</div>
+</div>
+
+# Fazit zur Simulationssoftware PyPSA
+
+## Vorteile:
+
+- Open-Source-Software
+<!-- - Python-Bibliothek, daher gut in bestehende Python-Umgebungen integrierbar -->
+- Gut dokumentiert und mit vielen Beispielen
+- Sehr flexibel und anpassbar (Rechenmodelle und Ansätze)
+- Komplexe Modellierung von Energie-/ Versorgungssystemen in großem Umfang möglich
+<!-- - Systemkopplung von Strom/Wärme/Wasserstoff möglich -->
+
+## Nachteile:
+
+- Keine grafische Benutzeroberfläche 
+- Kennzeichnung der Variablen und Parameter teils schwierig nachzuvollziehen
+- Aufgrund komplexer Modellierungsmöglichkeiten ist eine Einarbeitung in die Software aufwendiger
+- Wenig vordefinierte Plots
+
+---
+
+<div style="display: flex; align-items: center; justify-content: center; height: 65vh;">
+<p style="font-size: 1.8em; text-align: center;">Vielen Dank für Ihre Aufmerksamkeit</p>
+</div>
+
+## Quellen 
+
+- https://pypsa.org/
