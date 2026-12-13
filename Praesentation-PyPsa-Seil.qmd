@@ -7,7 +7,7 @@ title-slide-attributes:
 author: "Christopher Seil"
 format:
   revealjs:
-    embed-resources: true
+    # embed-resources: true
     slide-number: "c/t"
     footer: "Christopher Seil | Softwarevorstellung PyPSA | Gebäude- und Quartierssimulation WiSe 26/27"
     logo: bilder/hsbo_logo_RGB_Complete_Wide.png
@@ -15,7 +15,7 @@ format:
     css: ["dezent.css"]
 ---
 
-## Installationsanleitung
+## Installationsanleitung balla balla
 
 - Code in Terminal (Mac) oder Anaconda Prompt (Windows) kopieren und ausführen:
 ```python
