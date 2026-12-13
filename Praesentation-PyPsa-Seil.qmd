@@ -15,7 +15,7 @@ format:
     css: ["dezent.css"]
 ---
 
-## Installationsanleitung balla balla
+## Installationsanleitung
 
 - Code in Terminal (Mac) oder Anaconda Prompt (Windows) kopieren und ausführen:
 ```python
@@ -68,6 +68,9 @@ jupyter lab
 :::
 ::::
 
+::: {.notes}
+- Auch in viele Publikatioenen verwendet (z.B. Ariadne-Report: Szenarien der Energiewende für Klimaneutralität 2045, gefördert vom Bundesministerium für Bildung und Forschung)
+:::
 
 ## Was kann PyPSA?
 
@@ -110,6 +113,7 @@ jupyter lab
 - Keine zeitliche Änderung
 :::
 ::::
+
 
 ## Ansatz für Untersuchung
 
@@ -248,14 +252,19 @@ now       60.0  60.0  60.0
 
 ## Variante 1: Ergebnisse
 
-![](bilder/Barchart_V1.png){width=100%}
+![](bilder/Diagramm_V1.png){width=100%}
 
-load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
+::: {.notes}
+- 50 MW im Norden durch Windenergie gedeckt 
+- 250 MW im Süden durch Wind und Kohle gedeckt
+- 100 MW im Westen durch Wind und Kohle gedeckt
+:::
 
 ## Variante 1: Ergebnisse
 
-![](bilder/Diagramm_V1.png){width=100%}
+![](bilder/Barchart_V1.png){width=100%}
 
+load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
 
 
 ## Variante 2: Angaben Knoten
@@ -333,13 +342,28 @@ now       -0.0  100.0  50.0
 
 ## Variante 2: Ergebnisse
 
+![](bilder/Diagramm_V2.png){width=100%}
+
+::: {.notes}
+- Leitung 2 Ausgelastet
+- Leitung 3 liefert keinen Strom 
+- Kohle springt nicht an
+- Wind müsste sonst abgeregelt werden, da Leitung ausgelastet ist
+- Wenn eine Leitung ausgelastet ist, kann kein Strom mehr durchs netz transportiert werden ohne die Leitung zu überlasten
+:::
+
+
+## Variante 2: Ergebnisse
+
 ![](bilder/Barchart_V2.png){width=100%}
 
 load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
 
-## Variante 2: Ergebnisse
+::: {.notes}
+Auf Nachfrage
 
-![](bilder/Diagramm_V2.png){width=100%}
+- Kosten durch Knoten West enstehen durch Kombination von Wind und Sonne 
+:::
 
 ## Variante 3: Angaben Knoten
 
@@ -415,13 +439,20 @@ now       -0.0  -0.0  -0.0
 
 ## Variante 3: Ergebnisse
 
+![](bilder/Diagramm_V3.png){width=100%}
+
+
+## Variante 3: Ergebnisse
+
 ![](bilder/Barchart_V3.png){width=100%}
 
 load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW
 
-## Variante 3: Ergebnisse
+::: {.notes}
+Auf Nachfrage
 
-![](bilder/Diagramm_V3.png){width=100%}
+- Wenn Kapazität ganau Last deckt entsteht Grenzfall mit Kosten = 0 , aber eig auch 60
+:::
 
 ## Fazit zu dem Berechnungsbeispiel
 

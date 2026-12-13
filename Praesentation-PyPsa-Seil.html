@@ -211,8 +211,8 @@ Christopher Seil
 </div>
 
 </section>
-<section id="installationsanleitung-balla-balla" class="slide level2">
-<h2>Installationsanleitung balla balla</h2>
+<section id="installationsanleitung" class="slide level2">
+<h2>Installationsanleitung</h2>
 <ul>
 <li>Code in Terminal (Mac) oder Anaconda Prompt (Windows) kopieren und ausführen:</li>
 </ul>
@@ -224,7 +224,7 @@ Christopher Seil
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>conda install <span class="op">-</span>c conda<span class="op">-</span>forge jupyterlab ipykernel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="installationsanleitung" class="slide level2">
+<section id="installationsanleitung-1" class="slide level2">
 <h2>Installationsanleitung</h2>
 <ul>
 <li><p>Ordner für Projekt anlegen</p></li>
@@ -272,6 +272,21 @@ Christopher Seil
 </div><div class="column" style="width:40%;">
 <p><img data-src="bilder/Pypsa_logo.png" style="width:80.0%"><br> <span style="font-size: 0.5em;">(Quelle: pypsa.org)</span> <img data-src="bilder/Tom_Brown.png" style="width:80.0%"><br> <span style="font-size: 0.5em;">(Quelle: www.tu.berlin.de)</span></p>
 </div></div>
+<aside class="notes">
+<ul>
+<li>Auch in viele Publikatioenen verwendet (z.B. Ariadne-Report: Szenarien der Energiewende für Klimaneutralität 2045, gefördert vom Bundesministerium für Bildung und Forschung)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="was-kann-pypsa" class="slide level2">
 <h2>Was kann PyPSA?</h2>
@@ -498,12 +513,29 @@ now       60.0  60.0  60.0</code></pre>
 <section id="variante-1-ergebnisse-1" class="slide level2">
 <h2>Variante 1: Ergebnisse</h2>
 
-<img data-src="bilder/Barchart_V1.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
+<img data-src="bilder/Diagramm_V1.png" style="width:100.0%" class="r-stretch"><aside class="notes">
+<ul>
+<li>50 MW im Norden durch Windenergie gedeckt</li>
+<li>250 MW im Süden durch Wind und Kohle gedeckt</li>
+<li>100 MW im Westen durch Wind und Kohle gedeckt</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="variante-1-ergebnisse-2" class="slide level2">
 <h2>Variante 1: Ergebnisse</h2>
 
-<img data-src="bilder/Diagramm_V1.png" style="width:100.0%" class="r-stretch"></section>
+<img data-src="bilder/Barchart_V1.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
+</section>
 <section id="variante-2-angaben-knoten" class="slide level2">
 <h2>Variante 2: Angaben Knoten</h2>
 <p><br></p>
@@ -637,12 +669,47 @@ now       -0.0  100.0  50.0</code></pre>
 <section id="variante-2-ergebnisse-1" class="slide level2">
 <h2>Variante 2: Ergebnisse</h2>
 
-<img data-src="bilder/Barchart_V2.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
+<img data-src="bilder/Diagramm_V2.png" style="width:100.0%" class="r-stretch"><aside class="notes">
+<ul>
+<li>Leitung 2 Ausgelastet</li>
+<li>Leitung 3 liefert keinen Strom</li>
+<li>Kohle springt nicht an</li>
+<li>Wind müsste sonst abgeregelt werden, da Leitung ausgelastet ist</li>
+<li>Wenn eine Leitung ausgelastet ist, kann kein Strom mehr durchs netz transportiert werden ohne die Leitung zu überlasten</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="variante-2-ergebnisse-2" class="slide level2">
 <h2>Variante 2: Ergebnisse</h2>
 
-<img data-src="bilder/Diagramm_V2.png" style="width:100.0%" class="r-stretch"></section>
+<img data-src="bilder/Barchart_V2.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
+<aside class="notes">
+<p>Auf Nachfrage</p>
+<ul>
+<li>Kosten durch Knoten West enstehen durch Kombination von Wind und Sonne</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="variante-3-angaben-knoten" class="slide level2">
 <h2>Variante 3: Angaben Knoten</h2>
 <p><br></p>
@@ -781,12 +848,28 @@ now       -0.0  -0.0  -0.0</code></pre>
 <section id="variante-3-ergebnisse-1" class="slide level2">
 <h2>Variante 3: Ergebnisse</h2>
 
-<img data-src="bilder/Barchart_V3.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
-</section>
+<img data-src="bilder/Diagramm_V3.png" style="width:100.0%" class="r-stretch"></section>
 <section id="variante-3-ergebnisse-2" class="slide level2">
 <h2>Variante 3: Ergebnisse</h2>
 
-<img data-src="bilder/Diagramm_V3.png" style="width:100.0%" class="r-stretch"></section>
+<img data-src="bilder/Barchart_V3.png" style="width:100.0%" class="r-stretch"><p>load Nord = 50 MW, load Süd = 250 MW, load West = 100 MW</p>
+<aside class="notes">
+<p>Auf Nachfrage</p>
+<ul>
+<li>Wenn Kapazität ganau Last deckt entsteht Grenzfall mit Kosten = 0 , aber eig auch 60</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="fazit-zu-dem-berechnungsbeispiel" class="slide level2">
 <h2>Fazit zu dem Berechnungsbeispiel</h2>
 <p>-&gt; Aufgrund von Netzengpässen kann es zu einer Erhöhung der Strompreise kommen, obwohl genügend günstige Stromerzeugungskapazitäten vorhanden sind</p>
