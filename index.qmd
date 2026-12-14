@@ -152,9 +152,9 @@ Höchstspannungsnetz mit ***220 kV***
 
 | Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
 |---  |--- |---|---|---|
-| 1| Nord | West| 500  | 0.2  |
-| 2 | Nord| Süd | 500 | 0.2 |
-| 3| West| Süd | 500 | 0.2 |
+| 1| Nord | West| 500  | 30  |
+| 2 | Nord| Süd | 500 | 30 |
+| 3| West| Süd | 500 | 30 |
 
 
 
@@ -286,9 +286,9 @@ Höchstspannungsnetz mit ***220 kV***
 
 | Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
 |---  |--- |---|---|---|
-| 1| Nord | West| <span style="color: red;">150</span>  | 0.2  |
-| 2 | Nord| Süd | <span style="color: red;">100</span> | 0.2 |
-| 3| West| Süd | <span style="color: red;">150</span> | 0.2 |
+| 1| Nord | West| <span style="color: red;">150</span>  | 30  |
+| 2 | Nord| Süd | <span style="color: red;">100</span> | 30 |
+| 3| West| Süd | <span style="color: red;">150</span> | 30 |
 
 ## Variante 2: Implementierung
 
@@ -385,9 +385,9 @@ Höchstspannungsnetz mit ***220 kV***
 
 | Line | from | to  | Capacity (MW)  | Reactance (Ohm)  |
 |---  |--- |---|---|---|
-| 1| Nord | West| 150  | 0.2  |
-| 2 | Nord| Süd | 100 | 0.2 |
-| 3| West| Süd | 150 | 0.2 |
+| 1| Nord | West| 150  | 30  |
+| 2 | Nord| Süd | 100 | 30 |
+| 3| West| Süd | 150 | 30 |
 
 
 ## Variante 3: Implementierung
